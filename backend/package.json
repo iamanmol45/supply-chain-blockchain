@@ -1,0 +1,22 @@
+{
+  "name": "supply-chain-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Authenticated REST API for the Hyperledger Fabric supply-chain contract",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test:integration": "node scripts/integration-smoke.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "1.14.7",
+    "@hyperledger/fabric-gateway": "1.13.0",
+    "cors": "2.8.6",
+    "dotenv": "18.0.10",
+    "express": "4.22.3",
+    "helmet": "8.3.0"
+  }
+}

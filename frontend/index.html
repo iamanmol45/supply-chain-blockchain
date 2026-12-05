@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101828">
+    <title>SupplyChain Ledger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <script defer src="./config.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <section class="auth-screen" id="login-screen">
+      <header class="auth-brand">
+        <a class="brand brand--light" href="./" aria-label="SupplyChain Ledger home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" focusable="false"><path d="M7 10.2 16 5l9 5.2v11.6L16 27l-9-5.2V10.2Z"/><path d="m7.4 10.4 8.6 5 8.6-5M16 15.4v10.8M11.5 7.6l9 5.2v5.1"/></svg>
+          </span>
+          <span class="brand-copy"><strong>SupplyChain Ledger</strong><small>Verified movement. Shared trust.</small></span>
+        </a>
+        <span class="auth-secure"><span class="secure-dot"></span>Private organization access</span>
+      </header>
+      <main class="auth-content">
+        <section class="auth-intro">
+          <p class="eyebrow">SUPPLY CHAIN OPERATIONS</p>
+          <h1>One ledger.<br>Every handoff.</h1>
+          <p>Coordinate product custody across Manufacturer, Distributor, and Retailer organizations with records committed to Hyperledger Fabric.</p>
+          <div class="auth-flow" aria-label="Manufacturer to Distributor to Retailer">
+            <span>Manufacturer</span><i aria-hidden="true"></i><span>Distributor</span><i aria-hidden="true"></i><span>Retailer</span>
+          </div>
+        </section>
+        <section class="auth-card" aria-labelledby="login-title">
+          <div class="auth-card-heading">
+            <span class="auth-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"/><path d="M12 14v3"/></svg>
+            </span>
+            <div><p class="eyebrow">SECURE WORKSPACE</p><h2 id="login-title">Sign in to your organization</h2></div>
+          </div>
+          <p class="auth-description">Your role is assigned securely by the backend when your organization account is verified.</p>
+          <form id="login-form" class="form-stack">
+            <label for="login-username">Username</label>
+            <input id="login-username" name="username" autocomplete="username" required>
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <p class="form-error" id="login-error" role="alert" hidden></p>
+            <button class="button button--primary button--large" type="submit" id="login-submit">Sign in <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="auth-card-footer">
+            <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.7c0 3.6-2.5 6.5-6 7.8-3.5-1.3-6-4.2-6-7.8V5l6-2.5Z"/><path d="m7.4 9.8 1.7 1.7 3.6-3.7"/></svg>Credentials stay in this session only</span>
+            <button class="link-button" id="open-public-verification" type="button">Verify a product publicly</button>
+          </div>
+        </section>
+      </main>
+      <footer class="auth-footer"><span>SupplyChain Ledger</span><span>Hyperledger Fabric · mychannel</span></footer>
+    </section>
+
+    <div class="app-shell" id="app-shell" hidden>
+      <button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="Close navigation" tabindex="-1"></button>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand brand--sidebar" href="#" data-home>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" focusable="false"><path d="M7 10.2 16 5l9 5.2v11.6L16 27l-9-5.2V10.2Z"/><path d="m7.4 10.4 8.6 5 8.6-5M16 15.4v10.8M11.5 7.6l9 5.2v5.1"/></svg>
+          </span>
+          <span class="brand-copy"><strong>SupplyChain</strong><small>LEDGER WORKSPACE</small></span>
+        </a>
+        <div class="sidebar-label" id="sidebar-label">WORKSPACE</div>
+        <nav class="sidebar-nav" aria-label="Workspace pages">
+          <button type="button" class="nav-item" data-view="overview" data-auth-only><span class="nav-icon" aria-hidden="true">◫</span>Overview</button>
+          <button type="button" class="nav-item" data-view="products" data-auth-only><span class="nav-icon" aria-hidden="true">▤</span><span id="nav-products-label">Products</span></button>
+          <button type="button" class="nav-item" data-view="shipments" data-auth-only><span class="nav-icon" aria-hidden="true">⇢</span><span id="nav-shipments-label">Shipments</span></button>
+          <button type="button" class="nav-item" data-view="history" data-auth-only><span class="nav-icon" aria-hidden="true">◷</span><span id="nav-history-label">Blockchain history</span></button>
+          <span class="sidebar-divider" data-auth-only></span>
+          <button type="button" class="nav-item" data-view="verification"><span class="nav-icon" aria-hidden="true">◇</span>Product verification</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="network-status" id="network-status" role="status">
+            <span class="network-indicator" id="network-indicator"></span>
+            <span><strong id="network-label">Checking Fabric</strong><small>Hyperledger Fabric</small></span>
+          </div>
+          <div class="sidebar-account" id="sidebar-account" hidden>
+            <span class="account-avatar" id="account-avatar">—</span>
+            <span class="account-copy"><strong id="account-org">Organization</strong><small id="account-role">Member</small></span>
+            <button class="icon-button icon-button--sidebar" id="sidebar-logout" type="button" aria-label="Sign out" title="Sign out">↗</button>
+          </div>
+          <button type="button" class="sidebar-signin" id="sidebar-signin" hidden>Sign in</button>
+        </div>
+      </aside>
+
+      <main class="main-shell">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="mobile-menu-button" id="mobile-menu-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+            <div class="topbar-title"><span>SUPPLYCHAIN LEDGER</span><strong id="page-title">Overview</strong></div>
+          </div>
+          <div class="topbar-tools">
+            <form class="global-search" id="global-search-form" role="search">
+              <label class="sr-only" for="global-product-id">Search by Product ID</label>
+              <span aria-hidden="true">⌕</span>
+              <input id="global-product-id" name="productId" placeholder="Search Product ID" maxlength="128" autocomplete="off">
+              <kbd>↵</kbd>
+            </form>
+            <button class="button button--quiet topbar-signin" id="topbar-signin" type="button" hidden>Sign in</button>
+            <div class="profile-menu" id="profile-menu" hidden>
+              <button class="profile-trigger" id="profile-trigger" type="button" aria-expanded="false" aria-controls="profile-popover">
+                <span class="profile-avatar" id="profile-avatar">—</span>
+                <span class="profile-label"><strong id="profile-org">Organization</strong><small id="profile-role">Role</small></span>
+                <span class="profile-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div class="profile-popover" id="profile-popover" hidden>
+                <div><strong id="popover-org">Organization</strong><small id="popover-role">Role</small></div>
+                <button type="button" id="logout-button">Sign out</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="content-shell">
+          <div class="global-notice" id="global-notice" role="status" aria-live="polite" hidden></div>
+
+          <section class="page-view" id="view-overview" data-page="overview" hidden>
+            <div class="page-heading">
+              <div><p class="eyebrow" id="overview-eyebrow">OPERATIONS</p><h1 id="overview-title">Supply chain overview</h1><p class="page-subtitle" id="overview-subtitle">A live view of products you are tracking on the ledger.</p></div>
+              <div class="heading-actions"><button class="button button--secondary" type="button" data-open-view="products">Manage products <span aria-hidden="true">→</span></button><button class="button button--primary" type="button" id="overview-register" data-open-view="products" hidden>Register product <span aria-hidden="true">＋</span></button></div>
+            </div>
+            <div class="metric-grid" id="metric-grid" aria-live="polite"></div>
+            <div class="overview-grid">
+              <section class="panel">
+                <div class="panel-heading"><div><p class="eyebrow">LEDGER INVENTORY</p><h2 id="recent-products-title">Recently tracked products</h2></div><button class="text-link" type="button" data-open-view="products">View all <span aria-hidden="true">→</span></button></div>
+                <div id="recent-products" class="compact-product-list"></div>
+              </section>
+              <section class="panel">
+                <div class="panel-heading"><div><p class="eyebrow">FABRIC TRANSACTIONS</p><h2>Recent activity</h2></div><button class="text-link" type="button" data-open-view="history">Full history <span aria-hidden="true">→</span></button></div>
+                <div id="recent-activity" class="activity-list"></div>
+              </section>
+            </div>
+            <section class="panel quick-track-panel">
+              <div class="quick-track-copy"><span class="panel-icon" aria-hidden="true">⌕</span><div><h2>Track a product</h2><p>Enter a Product ID to read its current state from Fabric. This workspace has no ledger-wide product listing.</p></div></div>
+              <form class="quick-track-form" id="quick-track-form"><label class="sr-only" for="quick-track-id">Product ID</label><input id="quick-track-id" name="productId" maxlength="128" placeholder="Enter Product ID" required><button class="button button--secondary" type="submit">Add tracked ID</button></form>
+            </section>
+          </section>
+
+          <section class="page-view" id="view-products" data-page="products" hidden>
+            <div class="page-heading"><div><p class="eyebrow">PRODUCT CUSTODY</p><h1>Products</h1><p class="page-subtitle">Review live ledger records or track a Product ID. Inventory is limited to IDs saved in this browser.</p></div><button class="button button--secondary" type="button" id="refresh-products">Refresh records <span aria-hidden="true">↻</span></button></div>
+            <section class="panel register-card" id="register-card" hidden>
+              <div class="panel-heading"><div><p class="eyebrow">MANUFACTURER WORKFLOW</p><h2>Register a new product</h2><p class="panel-subtitle">The authenticated Manufacturer identity submits this transaction to Fabric.</p></div><span class="panel-icon panel-icon--blue" aria-hidden="true">＋</span></div>
+              <form class="register-form" id="register-form">
+                <div class="form-field"><label for="product-id">Product ID</label><input id="product-id" name="productId" maxlength="128" pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,127}" placeholder="e.g. BATCH-2026-001" required><small>1–128 letters, digits, dots, underscores, or hyphens.</small></div>
+                <div class="form-field"><label for="product-name">Product name</label><input id="product-name" name="productName" maxlength="200" placeholder="Product name" required></div>
+                <div class="form-field"><label for="manufacturing-date">Manufacturing date</label><input id="manufacturing-date" name="manufacturingDate" type="date" required></div>
+                <div class="form-field form-field--wide"><label for="product-description">Description <span class="optional-label">Optional</span></label><textarea id="product-description" name="description" rows="2" maxlength="2000" placeholder="Origin, batch details, or other identifying information"></textarea></div>
+                <div class="form-actions"><p id="register-feedback" class="inline-feedback" role="status" hidden></p><button class="button button--primary" id="register-submit" type="submit">Register on ledger <span aria-hidden="true">→</span></button></div>
+              </form>
+            </section>
+            <section class="panel track-panel">
+              <div class="track-panel-heading"><div><h2>Manually track a Product ID</h2><p>Only the ID is saved in browser storage; product data is fetched live from Fabric.</p></div></div>
+              <form class="track-form" id="track-form"><label class="sr-only" for="track-product-id">Product ID</label><input id="track-product-id" name="productId" maxlength="128" placeholder="Enter Product ID" required><button class="button button--secondary" type="submit">Track product</button></form>
+            </section>
+            <section class="panel data-panel">
+              <div class="panel-heading"><div><p class="eyebrow">LIVE LEDGER READS</p><h2>Tracked products</h2></div><span class="result-count" id="products-count">0 tracked IDs</span></div>
+              <div class="table-scroll"><table><thead><tr><th>Product</th><th>Product ID</th><th>Current owner</th><th>Shipment</th><th>Last updated</th><th></th></tr></thead><tbody id="products-table"></tbody></table></div>
+              <div class="panel-footnote">These rows are fetched from the ledger for IDs tracked in this browser; this is not a global inventory count.</div>
+            </section>
+          </section>
+
+          <section class="page-view" id="view-shipments" data-page="shipments" hidden>
+            <div class="page-heading"><div><p class="eyebrow">MOVEMENT & DELIVERY</p><h1>Shipments</h1><p class="page-subtitle">Current shipment state and custody for your tracked products.</p></div><button class="button button--secondary" type="button" data-refresh>Refresh records <span aria-hidden="true">↻</span></button></div>
+            <section class="shipment-summary" id="shipment-summary"></section>
+            <section class="panel data-panel">
+              <div class="panel-heading"><div><p class="eyebrow">TRACKING REGISTER</p><h2>Shipment status</h2></div><label class="filter-label" for="shipment-filter">Filter status<select id="shipment-filter"><option value="all">All statuses</option><option value="Registered">Registered</option><option value="InTransit">In transit</option><option value="Delayed">Delayed</option><option value="CustomsHold">Customs hold</option><option value="OutForDelivery">Out for delivery</option><option value="Delivered">Delivered</option></select></label></div>
+              <div class="table-scroll"><table><thead><tr><th>Product</th><th>Product ID</th><th>Current owner</th><th>Status</th><th>Last updated</th><th></th></tr></thead><tbody id="shipments-table"></tbody></table></div>
+              <div class="panel-footnote">Status changes are recorded on the ledger by authorized organization sessions.</div>
+            </section>
+          </section>
+
+          <section class="page-view" id="view-history" data-page="history" hidden>
+            <div class="page-heading"><div><p class="eyebrow">IMMUTABLE RECORD</p><h1>Blockchain history</h1><p class="page-subtitle">Committed Fabric history for tracked Product IDs. Activity labels are derived by comparing ledger state snapshots.</p></div><button class="button button--secondary" type="button" data-refresh>Refresh history <span aria-hidden="true">↻</span></button></div>
+            <section class="panel history-panel">
+              <div class="history-toolbar"><label class="history-search"><span aria-hidden="true">⌕</span><span class="sr-only">Search history</span><input id="history-search" type="search" placeholder="Search product, transaction ID, or activity"></label><label class="filter-label" for="history-type-filter">Activity<select id="history-type-filter"><option value="all">All activity</option><option value="Product registered">Product registered</option><option value="Ownership transfer">Ownership transfer</option><option value="Shipment update">Shipment update</option><option value="Delivery confirmation">Delivery confirmation</option><option value="Ledger state update">Ledger state update</option><option value="Record deleted">Record deleted</option></select></label></div>
+              <div class="table-scroll"><table><thead><tr><th>Transaction</th><th>Product ID</th><th>Activity</th><th>Owner after transaction</th><th>Timestamp</th><th></th></tr></thead><tbody id="history-table"></tbody></table></div>
+              <div class="panel-footnote">The existing history API returns transaction IDs, timestamps, delete flags, and product snapshots. It does not expose the transaction submitter’s MSP ID.</div>
+            </section>
+          </section>
+
+          <section class="page-view" id="view-verification" data-page="verification" hidden>
+            <div class="page-heading"><div><p class="eyebrow">PUBLIC · READ ONLY</p><h1>Product verification</h1><p class="page-subtitle">Verify authenticity and inspect the product’s committed journey without signing in.</p></div><span class="public-badge"><span></span>Public lookup</span></div>
+            <section class="verify-search-card">
+              <span class="verify-symbol" aria-hidden="true">
+                <svg viewBox="0 0 28 28" focusable="false"><path d="M14 2.8 23 6v7c0 5.3-3.7 9.6-9 12.2C8.7 22.6 5 18.3 5 13V6l9-3.2Z"/><path d="m9.7 13.8 2.8 2.8 5.9-6"/></svg>
+              </span>
+              <form id="verification-form" class="verification-form"><div><label for="verification-id">Product ID</label><input id="verification-id" name="productId" maxlength="128" placeholder="Enter a Product ID" required></div><button class="button button--primary" id="verification-submit" type="submit">Verify product <span aria-hidden="true">→</span></button></form>
+              <p>Results are read from the live Fabric ledger. No organization credentials are required.</p>
+            </section>
+            <div id="verification-result" aria-live="polite"></div>
+          </section>
+
+          <section class="page-view" id="view-detail" data-page="detail" hidden>
+            <button class="back-link" type="button" id="detail-back"><span aria-hidden="true">←</span> Back to products</button>
+            <div id="product-detail-content"><div class="loading-panel"><span class="spinner" aria-hidden="true"></span>Loading product and ledger history…</div></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+      <div class="dialog-icon" aria-hidden="true">!</div>
+      <h2 id="confirm-title">Confirm ledger transaction</h2>
+      <p id="confirm-message"></p>
+      <div class="dialog-actions"><button class="button button--secondary" id="confirm-cancel" type="button">Cancel</button><button class="button button--primary" id="confirm-accept" type="button">Confirm transaction</button></div>
+    </dialog>
+
+    <dialog class="transaction-dialog" id="transaction-dialog" aria-labelledby="transaction-title">
+      <div class="dialog-heading"><div><p class="eyebrow">FABRIC LEDGER</p><h2 id="transaction-title">Transaction details</h2></div><button class="icon-button" id="transaction-close" type="button" aria-label="Close transaction details">×</button></div>
+      <div id="transaction-content"></div>
+    </dialog>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

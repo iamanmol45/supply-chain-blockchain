@@ -1,12 +1,11 @@
-
 {
-  "name": "Supply Chain Fabric",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "name": "Supply Chain Blockchain",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {
-      "version": "latest"
-    },
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
     "ghcr.io/devcontainers/features/go:1": {}
   },
-  "privileged": true
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/workspaces/fabric-project/fabric-samples/bin"
+  }
 }
