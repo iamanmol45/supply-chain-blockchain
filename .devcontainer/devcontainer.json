@@ -1,0 +1,12 @@
+
+{
+  "name": "Supply Chain Fabric",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/go:1": {}
+  },
+  "privileged": true
+}
