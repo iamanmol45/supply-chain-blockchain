@@ -356,12 +356,23 @@ The recommended demonstration sequence is:
 
 ---
 
+
+## 19. Project Contributor
+
+**Anmol Jana**  
+B.Tech, Third Year  
+Computer Science and Engineering (Data Science) — CSEDS
+
+**Under the Guidance of:**  
+Dr. Rahul Koshti
+
+---
+
 ## Acknowledgements
 
-- Hyperledger Fabric Documentation
-- Hyperledger Fabric Community
-- Node.js and Express.js Documentation
-- Open-Source Developer Community
+I would like to express my sincere gratitude to **Dr. Rahul Koshti** for his valuable guidance, support, and mentorship throughout this project.
+
+I also acknowledge the Hyperledger Fabric community and the open-source developer community for providing the tools and documentation that supported the development of this project.
 
 ---
 
